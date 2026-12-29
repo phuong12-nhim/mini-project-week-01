@@ -6,7 +6,7 @@ Dự án tuần 1 gồm **cổng tài khoản Next.js** và **API quản lý s�
 
 ## Chạy nhanh
 
-Cần Docker Desktop đang chạy và Python 3. Mở PowerShell tại thư mục chứa `docker-compose.yml` (thư mục `tuan1` nếu vừa clone repo).
+Cần Docker Desktop đang chạy và Python 3. Mở PowerShell tại thư mục chứa `docker-compose.yml` (thư mục `week-01` nếu clone repo tổng).
 
 **Lần đầu với database mới**, chạy lần lượt các lệnh sau. Nếu đã có bảng `users` từ trước khi dự án dùng Alembic, hãy [sao lưu](docs/DATABASE_BACKUP.md) và [kiểm tra phiên bản ban đầu](docs/SUPERMARKET.md) trước khi chạy migration.
 
@@ -118,7 +118,7 @@ Dùng tài khoản vừa cấp quyền trong Swagger. Gửi `POST /products` v�
 ## Cấu trúc thư mục
 
 ```text
-tuan1/
+week-01/
 ├── main.py                   # Khởi tạo FastAPI, CORS và các router
 ├── database.py               # Kết nối SQLAlchemy và tạo session
 ├── dependencies/             # Xác thực và kiểm tra quyền
