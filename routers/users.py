@@ -1,6 +1,6 @@
 
 from fastapi import APIRouter, Depends
-from sqlalchemy.orm import Session, selectinload
+from sqlalchemy.orm import Session
 
 from models.user_model import User
 from schemas.user_schema import UserResponse
@@ -8,7 +8,7 @@ from database import get_db
 
 from dependencies.auth_dependency import (
     get_current_user,
-    require_permission
+    require_admin
 )
 
 router = APIRouter(
@@ -33,7 +33,7 @@ def get_my_profile(
 )
 def get_all_users(
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_permission("user:read"))
+    current_user: User = Depends(require_admin)
 ):
-    users = db.query(User).options(selectinload(User.roles)).all()
+    users = db.query(User).all()
     return users
