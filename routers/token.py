@@ -8,8 +8,9 @@ from models.user_model import User, RefreshToken
 from schemas.token_schema import RefreshRequest, TokenResponse
 
 from utils.token_hash import hash_token
-from utils.sessions import issue_pair, forget_session
 from utils.jwt_handler import (
+    create_access_token,
+    create_refresh_token,
     decode_token,
     get_token_expiration
 )
@@ -55,7 +56,7 @@ def refresh_access_token(
 
     stored_token = db.query(RefreshToken).filter(
         RefreshToken.token_hash == old_token_hash
-    ).with_for_update().first()
+    ).first()
 
     if stored_token is None or stored_token.revoked:
         raise HTTPException(
@@ -81,7 +82,12 @@ def refresh_access_token(
         )
 
     # 6. Tạo token mới
-    access_token, refresh_token = issue_pair(user.id)
+    token_data = {
+        "sub": str(user.id)
+    }
+
+    access_token = create_access_token(token_data)
+    refresh_token = create_refresh_token(token_data)
 
     # 7. Thu hồi token cũ và lưu token mới
     try:
@@ -105,7 +111,6 @@ def refresh_access_token(
             detail="Không thể tạo phiên đăng nhập mới"
         )
 
-    forget_session(old_token_hash)
     # 8. Trả kết quả
     return {
         "access_token": access_token,

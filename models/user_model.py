@@ -5,8 +5,6 @@ from sqlalchemy import (
 from sqlalchemy.sql import func
 
 from database import Base
-from sqlalchemy.orm import relationship
-from models.rbac_model import user_roles
 
 
 class User(Base):
@@ -16,8 +14,8 @@ class User(Base):
 
     email = Column(
         String(255),
-        unique=True, #không cho phép email trùng
-        index=True,
+        unique=True, #không cho phép email trùng 
+        index=True, 
         nullable=False #ko đc để trống
     )
 
@@ -26,11 +24,6 @@ class User(Base):
     full_name = Column(String(100), nullable=False)
 
     role = Column(String(20), default="user", nullable=False)
-    roles = relationship("Role", secondary=user_roles, back_populates="users")
-
-    @property
-    def role_names(self):
-        return sorted(role.name for role in self.roles)
 
     is_active = Column(Boolean, default=True)
 

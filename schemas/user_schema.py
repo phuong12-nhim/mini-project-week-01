@@ -19,7 +19,13 @@ class UserResponse(BaseModel):
     id: int
     email: EmailStr
     full_name: str
-    roles: list[str] = Field(validation_alias="role_names")
+    role: str
     is_active: bool
 
     model_config = ConfigDict(from_attributes=True)
+
+
+# Response đăng nhập (giai đoạn 2 chưa có JWT)
+class LoginResponse(BaseModel):
+    message: str
+    user: UserResponse
